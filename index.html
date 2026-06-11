@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPD Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;700&family=Poppins:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">XPD Shop</a>
+            <div class="nav-right">
+
+                <!-- Contact Button -->
+                <div class="contact-wrapper">
+                    <button class="nav-pill-btn" id="contact-toggle">
+                        <i class="fa-solid fa-address-book"></i>
+                        <span class="pill-label">ຕິດຕໍ່</span>
+                    </button>
+                    <div class="contact-box" id="contact-box">
+                        <div class="contact-row">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+856-21 123456</span>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>ບ້ານໜອງພະຍາ, ເມືອງໄຊຖານີ,<br>ນະຄອນຫຼວງວຽງຈັນ, ລາວ</span>
+                        </div>
+                        <p class="contact-social-label">ຕິດຕາມພວກເຮົາ</p>
+                        <div class="contact-socials">
+                            <a href="https://www.youtube.com/" target="_blank" class="social-btn yt"><i
+                                    class="fa-brands fa-youtube"></i><span style="font: 12px;">YouTube</span></a>
+                            <a href="https://www.tiktok.com/" target="_blank" class="social-btn tt"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a>
+                            <a href="https://www.facebook.com/profile.php?id=61573070463580" target="_blank" class="social-btn fb"><i
+                                    class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Tab -->
+                <div class="user-wrapper">
+                    <button class="nav-pill-btn user-pill" id="user-toggle">
+                        <div class="user-avatar" id="nav-user-avatar">?</div>
+                        <span class="pill-label user-name-label" id="nav-user-name">ເຂົ້າສູ່ລະບົບ</span>
+                        <i class="fa-solid fa-chevron-down user-chevron"></i>
+                    </button>
+                    <div class="user-box" id="user-box">
+                        <!-- Header injected by JS -->
+                        <div class="user-box-header" id="user-box-header"></div>
+
+                        <!-- Logged-in menu -->
+                        <div id="user-logged-menu" style="display:none;flex-direction:column;">
+                            <!-- <div class="user-menu-item"><i class="fa-solid fa-user"></i> ໂປຣໄຟລ໌</div>
+                            <div class="user-menu-item"><i class="fa-solid fa-clock-rotate-left"></i> ປະຫວັດການສັ່ງ
+                            </div> -->
+                            <!-- <div class="user-menu-item"><i class="fa-solid fa-gear"></i> Unavailable Profile</div> -->
+                            <!-- <div class="user-menu-divider"></div> -->
+                            <div class="user-menu-item logout" onclick="doLogout()"><i
+                                    class="fa-solid fa-right-from-bracket"></i> ອອກຈາກລະບົບ</div>
+                        </div>
+
+                        <!-- Guest menu -->
+                        <div id="user-guest-menu" style="display:none;flex-direction:column;">
+                            <div class="guest-login-cta">
+                                <p>ເຂົ້າສູ່ລະບົບເພື່ອເພີ່ມສິນຄ້າລົງກະຕ່າ</p>
+                                <button class="btn-login-cta"
+                                    onclick="openLoginModal(); document.getElementById('user-box').classList.remove('open');">
+                                    <i class="fa-solid fa-right-to-bracket"></i> ເຂົ້າສູ່ລະບົບ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart -->
+                <div class="navprofile" id="cart-trigger">
+                    <p class="profile-name">ກະຕ່າ</p>
+                    <div class="cart">
+                        <i class="fas fa-cart-shopping"></i>
+                        <div class="cart-count">0</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="promo-wrapper">
+        <div class="promo-text">
+            Promotion! ໃສ່ Code: LAO2024 ຮັບສ່ວນຫຼຸດ 5%
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <input type="text" class="search" placeholder="ຄົ້ນຫາສິນຄ້າ...">
+            <a href="#" class="sidebar-items">ສິນຄ້າທັງໝົດ</a>
+            <a href="#" class="sidebar-items">Keyboard</a>
+            <a href="#" class="sidebar-items">Mouse</a>
+            <a href="#" class="sidebar-items">Speaker</a>
+            <a href="#" class="sidebar-items">Headphone</a>
+            <a href="#" class="sidebar-items">ThumbDrive</a>
+        </div>
+        <div class="product" id="product-container"></div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         LOGIN MODAL
+    ════════════════════════════════════ -->
+    <div class="modal" id="login-modal">
+        <div class="modal-bg"></div>
+        <div class="modal-card login-modal-card">
+            <!-- Left brand panel -->
+            <div class="login-brand">
+                <div class="login-brand-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h1>XPD Shop</h1>
+                <p>ຍິນດີຕ້ອນຮັບ!</p>
+
+            </div>
+            <!-- Right form panel -->
+            <div class="login-form-panel">
+                <div class="login-form-header">
+                    <h2>ເຂົ້າສູ່ລະບົບ</h2>
+                    <p>ປ້ອນຂໍ້ມູນຂອງທ່ານເພື່ອດຳເນີນຕໍ່</p>
+                </div>
+
+                <div id="login-hint" class="login-hint" style="display:none;"></div>
+
+                <div class="login-field">
+                    <label><i class="fa-solid fa-user"></i> ຊື່ຜູ້ໃຊ້</label>
+                    <input type="text" id="login-username" placeholder="ປ້ອນຊື່ຜູ້ໃຊ້" autocomplete="username">
+                </div>
+                <div class="login-field">
+                    <label><i class="fa-solid fa-lock"></i> ລະຫັດຜ່ານ</label>
+                    <div class="pw-wrap">
+                        <input type="password" id="login-password" placeholder="ປ້ອນລະຫັດຜ່ານ"
+                            autocomplete="current-password">
+                        <button type="button" id="toggle-pw" class="toggle-pw-btn"><i
+                                class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <p id="login-error" class="login-error"></p>
+
+                <button class="btn-login-submit" id="login-form-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i> ເຂົ້າສູ່ລະບົບ
+                </button>
+
+
+                <button class="close-btn login-close-btn" onclick="closeLoginModal()">
+                    <i class="fa-solid fa-xmark"></i> ປິດ
+                </button>
+                <div class="dev-hint-wrapper">
+                    <div id="dev-accounts-hint" class="login-accounts-hint">
+                        <p class="hint-title">ບັນຊີທີ່ໃຊ້ໄດ້:</p>
+                        <div class="hint-accounts">
+                            <div class="hint-acc" onclick="fillLogin('admin','admin123');openhint();">
+                                <span class="hint-avatar adm">A</span>
+                                <div><strong>admin</strong><br><span>admin123</span></div>
+                            </div>
+                            <div class="hint-acc" onclick="fillLogin('user1','user1pass');openhint();">
+                                <span class="hint-avatar u1">U1</span>
+                                <div><strong>user1</strong><br><span>user1pass</span></div>
+                            </div>
+                            <div class="hint-acc" onclick="fillLogin('user2','user2pass');openhint();">
+                                <span class="hint-avatar u2">U2</span>
+                                <div><strong>user2</strong><br><span>user2pass</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        style="width:100%;border:none;border-radius:10px;cursor:pointer;padding:9px;font-size:13px;background:#f1f5f9;color:#64748b;font-family:'Noto Sans Lao','Poppins',sans-serif;"
+                        onclick="openhint()">
+                        <i class="fa-solid fa-code"></i> Dev hint (ສະແດງ user)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-bg"></div>
+        <div class="modal-card modal-card-detail">
+            <img src="" class="modal-img" alt="Product Image">
+            <div class="detail">
+                <h2>Product Name</h2>
+                <p>Description</p>
+                <p>Price: 0 kips</p>
+                <div class="btn-container">
+                    <button class="close-btn">ປິດ</button>
+                    <button class="btn-add-cart">ເພີ່ມລົງກະຕ່າ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-bg"></div>
+        <div class="modal-card">
+            <div class="cart-modal-header">
+                <h2><i class="fas fa-cart-shopping" style="color:#f96d00;margin-right:10px;"></i>ກະຕ່າສິນຄ້າ</h2>
+                <button class="btn-clear-cart" onclick="clearCart()">
+                    <i class="fa-solid fa-trash"></i> ລ້າງກະຕ່າ
+                </button>
+            </div>
+            <div class="cart-list"></div>
+            <div class="btn-container">
+                <button class="close-btn">ປິດ</button>
+                <button class="btn-checkout-open" id="btn-open-checkout">ສັ່ງຊື້ <i
+                        class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-bg"></div>
+        <div class="modal-card checkout-modal-card">
+            <h2><i class="fa-solid fa-user" style="color:#f96d00;margin-right:10px;"></i>ຂໍ້ມູນການສັ່ງຊື້</h2>
+            <div class="checkout-summary" id="checkout-summary"></div>
+            <div class="checkout-form">
+                <label>ຊື່-ນາມສະກຸນ <span style="color:red">*</span></label>
+                <input type="text" id="input-name" placeholder="ກະລຸນາປ້ອນຊື່ຂອງທ່ານ">
+                <label>ເບີໂທ <span style="color:red">*</span></label>
+                <input type="tel" id="input-tel" placeholder="020xxxxxxxx">
+                <label>ທີ່ຢູ່ / ສະຖານທີ່ຈັດສົ່ງ <span style="color:red">*</span></label>
+                <input type="text" id="input-loc" placeholder="ບ້ານ, ເມືອງ, ແຂວງ">
+            </div>
+            <div class="btn-container">
+                <button class="close-btn" id="btn-back-to-cart"><i class="fa-solid fa-arrow-left"></i> ກັບ</button>
+                <button class="btn-add-cart" id="btn-confirm-order"><i class="fa-solid fa-check"></i>
+                    ຢືນຢັນການສັ່ງຊື້</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function fillLogin(u, p) {
+            document.getElementById('login-username').value = u;
+            document.getElementById('login-password').value = p;
+            document.getElementById('login-username').focus();
+        }
+
+        // Contact dropdown
+        const contactToggle = document.getElementById('contact-toggle');
+        const contactBox = document.getElementById('contact-box');
+        contactToggle.addEventListener('click', e => {
+            e.stopPropagation();
+            contactBox.classList.toggle('open');
+            userBox.classList.remove('open');
+        });
+
+        // User dropdown
+        const userToggle = document.getElementById('user-toggle');
+        const userBox = document.getElementById('user-box');
+        userToggle.addEventListener('click', e => {
+            e.stopPropagation();
+            userBox.classList.toggle('open');
+            contactBox.classList.remove('open');
+        });
+
+        document.addEventListener('click', () => {
+            contactBox.classList.remove('open');
+            userBox.classList.remove('open');
+        });
+        [contactBox, userBox].forEach(b => b.addEventListener('click', e => e.stopPropagation()));
+    </script>
+</body>
+
+</html>
